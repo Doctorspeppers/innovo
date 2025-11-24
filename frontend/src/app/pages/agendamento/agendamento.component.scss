@@ -1,0 +1,201 @@
+.agendamento-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 2rem;
+
+  h1 {
+    color: #333;
+    margin: 0;
+  }
+}
+
+.search-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.form-group {
+  flex: 1;
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 500;
+  }
+
+  select, input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+}
+
+button {
+  padding: 0.75rem 2rem;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+
+  &:hover:not(:disabled) {
+    background: #5568d3;
+  }
+
+  &:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+}
+
+.alert-error {
+  padding: 1rem;
+  background: #fee;
+  border: 1px solid #fcc;
+  border-radius: 4px;
+  color: #c33;
+  margin-bottom: 1rem;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2rem;
+}
+
+.grade-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.horario-slot {
+  padding: 1rem;
+  border: 2px solid;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+
+  .horario {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .status {
+    font-size: 0.85rem;
+    text-transform: capitalize;
+  }
+
+  &.livre {
+    border-color: #27ae60;
+    background: #ecfdf5;
+    color: #27ae60;
+
+    &:hover {
+      background: #d1fae5;
+      transform: translateY(-2px);
+    }
+  }
+
+  &.trancado {
+    border-color: #f39c12;
+    background: #fef3c7;
+    color: #f39c12;
+    cursor: not-allowed;
+  }
+
+  &.agendado {
+    border-color: #e74c3c;
+    background: #fee2e2;
+    color: #e74c3c;
+    cursor: not-allowed;
+  }
+}
+
+.sidebar {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+
+  h3 {
+    margin: 0 0 1rem;
+    color: #333;
+  }
+}
+
+.selected-list {
+  margin-bottom: 1.5rem;
+  min-height: 200px;
+
+  .empty {
+    color: #999;
+    text-align: center;
+    padding: 2rem 0;
+  }
+}
+
+.selected-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: #f8f9fa;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+
+  .btn-remove {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+
+    &:hover {
+      background: #c0392b;
+    }
+  }
+}
+
+.btn-agendar {
+  width: 100%;
+  padding: 1rem;
+  background: #27ae60;
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background: #229954;
+  }
+}

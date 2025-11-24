@@ -1,0 +1,70 @@
+<div class="visualizacao-container">
+  <header>
+    <h1>Horários Agendados</h1>
+  </header>
+
+  <div class="filter-section">
+    <form [formGroup]="filterForm" (ngSubmit)="onSearch()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="agenda">Agenda:</label>
+          <select id="agenda" formControlName="agendaId">
+            <option value="">Todas as Agendas</option>
+            <option *ngFor="let agenda of agendas" [value]="agenda.id">
+              {{ agenda.nome }}
+            </option>
+          </select>
+        </div>
+
+        <button type="submit">Buscar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-section">
+    <table *ngIf="agendamentos.length > 0; else noData">
+      <thead>
+        <tr>
+          <th>ID Agendamento</th>
+          <th>Nome da Agenda</th>
+          <th>Data do Agendamento</th>
+          <th>Horário do Agendamento</th>
+          <th>Paciente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let agendamento of agendamentos">
+          <td>{{ agendamento.id }}</td>
+          <td>{{ agendamento.agenda?.nome }}</td>
+          <td>{{ formatDate(agendamento.data) }}</td>
+          <td>{{ agendamento.horario }}</td>
+          <td>{{ agendamento.pacienteNome || '-' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #noData>
+      <div class="no-data">
+        <p>Nenhum agendamento encontrado</p>
+      </div>
+    </ng-template>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button
+        [disabled]="currentPage === 1"
+        (click)="onPageChange(currentPage - 1)"
+      >
+        &lt;
+      </button>
+
+      <span class="page-info">{{ currentPage }} / {{ totalPages }}</span>
+
+      <button
+        [disabled]="currentPage === totalPages"
+        (click)="onPageChange(currentPage + 1)"
+      >
+        &gt;
+      </button>
+    </div>
+  </div>
+</div>

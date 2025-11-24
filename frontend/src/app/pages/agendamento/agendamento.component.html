@@ -1,0 +1,68 @@
+<div class="agendamento-container">
+  <header>
+    <h1>Agendamento</h1>
+  </header>
+
+  <div class="search-section">
+    <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="agenda">Agenda:</label>
+          <select id="agenda" formControlName="agendaId">
+            <option [ngValue]="null">Selecione uma Agenda</option>
+            <option *ngFor="let agenda of agendas" [ngValue]="agenda.id">
+              {{ agenda.nome }} - {{ agenda.especialidade }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="data">Dia:</label>
+          <input type="date" id="data" formControlName="data" />
+        </div>
+
+        <button type="submit" [disabled]="searchForm.invalid || loading">
+          Buscar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="error" class="alert-error">{{ error }}</div>
+
+  <div class="content" *ngIf="horarios.length > 0">
+    <div class="grade-section">
+      <div class="grade">
+        <div
+          *ngFor="let horario of horarios"
+          class="horario-slot"
+          [class]="getStatusClass(horario.status)"
+          (click)="onHorarioClick(horario)"
+        >
+          <div class="horario">{{ horario.horario }}</div>
+          <div class="status">{{ horario.status }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <h3>Horários Selecionados</h3>
+      <div class="selected-list">
+        <div *ngIf="selectedHorarios.length === 0" class="empty">
+          Nenhum horário selecionado
+        </div>
+        <div *ngFor="let horario of selectedHorarios" class="selected-item">
+          <span>{{ horario.horario }}</span>
+          <button (click)="onRemoveSelected(horario)" class="btn-remove">✕</button>
+        </div>
+      </div>
+      <button
+        class="btn-agendar"
+        [disabled]="selectedHorarios.length === 0"
+        (click)="onAgendar()"
+      >
+        Agendar
+      </button>
+    </div>
+  </div>
+</div>
